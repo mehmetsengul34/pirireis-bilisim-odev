@@ -13,6 +13,7 @@ import PrintableExamModal from '../components/PrintableExamModal';
 import { isVerbalBranch } from '../utils/branchUtils';
 import MathRenderer from '../components/MathRenderer';
 import QuestionDetailModal from '../components/QuestionDetailModal';
+import AgentOffice from '../components/AgentOffice';
 
 export default function TeacherYksManager({ classrooms = [], user }) {
   // Navigation View: 'exams' | 'bank' | 'training'
@@ -515,6 +516,17 @@ export default function TeacherYksManager({ classrooms = [], user }) {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
             4 Ajan Aktif
           </span>
+        </button>
+
+        <button
+          onClick={() => setActiveView('office')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+            activeView === 'office'
+              ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+          }`}
+        >
+          <span>🏢 Ajan Ofisi (Canlı)</span>
         </button>
       </div>
 
@@ -1266,6 +1278,9 @@ export default function TeacherYksManager({ classrooms = [], user }) {
           </div>
         </div>
       )}
+
+      {/* ================= AJAN OFİSİ (CANLI) ================= */}
+      {activeView === 'office' && <AgentOffice />}
 
       {/* ================= VIEW 4: AUTONOMOUS AGENTS & QUALITY CENTER ================= */}
       {activeView === 'agents' && (

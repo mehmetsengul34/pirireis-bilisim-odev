@@ -32,6 +32,9 @@ api.interceptors.response.use(
   }
 );
 
+// Ajan Ofisi canlı akışı (fetch ile) için API kök adresi.
+export const getApiRoot = () => (apiBase ? apiBase.replace(/\/$/, '') : '');
+
 export const getFileUrl = (path) => {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
@@ -285,6 +288,10 @@ export const examService = {
   },
   getAgentActivities: async (limit = 30) => {
     const response = await api.get('/exams/agents/activities', { params: { limit } });
+    return response.data;
+  },
+  getOfficeSnapshot: async () => {
+    const response = await api.get('/exams/agents/office/snapshot');
     return response.data;
   },
   triggerAgentCycle: async (payload = {}) => {

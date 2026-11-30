@@ -15,6 +15,12 @@ from app.models import (
 )
 from app.auth import hash_password
 from app.routers import auth, classrooms, assignments, submissions, system, exams, notifications, bilisim, labizleme
+from app.routers import agent_office as agent_office_router
+from app.services import agent_office
+
+# Ajan Ofisi: soru bankası ajanlarının adımlarını canlı yayınlar (ajan davranışını değiştirmez).
+agent_office.install()
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -373,6 +379,7 @@ app.include_router(notifications.router)
 app.include_router(system.router)
 app.include_router(bilisim.router)
 app.include_router(labizleme.router)
+app.include_router(agent_office_router.router)
 
 
 @app.get("/api/health")
