@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/gizlilik",
+      "destination": "/gizlilik/index.html"
+    },
+    {
+      "source": "/gizlilik/:path*",
+      "destination": "/gizlilik/:path*"
+    },
+    {
       "source": "/destek",
       "destination": "/destek/index.html"
     },
