@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/destek",
+      "destination": "/destek/index.html"
+    },
+    {
+      "source": "/destek/:path*",
+      "destination": "/destek/:path*"
+    },
+    {
       "source": "/piyano",
       "destination": "/piyano/index.html"
     },
